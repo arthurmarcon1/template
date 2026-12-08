@@ -14,8 +14,12 @@ import { site } from "@/lib/site";
    Elite Padel Club: os dois videos com som, retos, de tamanhos
    diferentes e desalinhados, com o texto entre eles (acima no mobile).
 
+   Como funciona: video explicativo com som, texto ao lado a partir de md.
+
    Elite Cup: um bloco por video longo, com tres takes mudos. A partir
-   de lg, o titulo fica preso a esquerda enquanto os takes passam.
+   de lg, o titulo fica preso a esquerda enquanto os takes passam. O bloco
+   com destaque troca o titulo por uma frase grande, animada palavra a
+   palavra ao rolar (FraseAnimada), com os takes embaixo.
 
    Equipe: retrato 4:5 com recorte retangular sobrio (raio de 8px, sem
    circulo nem borda colorida). */
@@ -75,14 +79,38 @@ export default function Torneios() {
           ))}
         </article>
 
+        <article className="mt-14 grid items-center gap-8 border-t border-petroleo-700 pt-12 md:mt-20 md:grid-cols-[1fr_minmax(0,22rem)] md:gap-12 md:pt-16">
+          <div className="revelar">
+            <h3 className="text-h2">{torneios.comoFunciona.titulo}</h3>
+            <p className="mt-3 max-w-[40ch] text-lead text-neutro-400">
+              {torneios.comoFunciona.texto}
+            </p>
+          </div>
+          <div className="revelar mx-auto w-full max-w-[22rem]">
+            <VideoAutoplay
+              src={torneios.comoFunciona.video.src}
+              poster={torneios.comoFunciona.video.poster}
+              rotulo={torneios.comoFunciona.video.rotulo}
+              controls
+              className="aspect-[9/16] w-full rounded-md bg-petroleo-700 object-cover"
+            />
+          </div>
+        </article>
+
         {torneios.eliteCup.map((bloco) => (
           <article
             key={bloco.titulo}
-            className="mt-14 grid gap-6 border-t border-petroleo-700 pt-12 md:mt-20 md:pt-16 lg:grid-cols-[1fr_2.5fr] lg:gap-10"
+            className={`mt-14 grid gap-6 border-t border-petroleo-700 pt-12 md:mt-20 md:pt-16 ${
+              bloco.destaque ? "gap-10 md:gap-14" : "lg:grid-cols-[1fr_2.5fr] lg:gap-10"
+            }`}
           >
-            <h3 className="revelar text-h2 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
-              {bloco.titulo}
-            </h3>
+            {bloco.destaque ? (
+              <FraseAnimada texto={bloco.titulo} destaque={bloco.destaque} />
+            ) : (
+              <h3 className="revelar text-h2 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
+                {bloco.titulo}
+              </h3>
+            )}
             <ul className="grid grid-cols-3 gap-2 md:gap-4">
               {bloco.takes.map((t, i) => (
                 <li key={t.id} className={`revelar ${i === 1 ? "mt-6 md:mt-12" : ""}`}>
@@ -140,5 +168,30 @@ export default function Torneios() {
 
       </div>
     </section>
+  );
+}
+
+/* Frase que entra palavra a palavra conforme a rolagem (CSS em
+   globals.css, .frase-animada). A palavra em destaque fica na cor da
+   bola, com um sublinhado que se desenha. Sem suporte a
+   animation-timeline ou com movimento reduzido, a frase aparece pronta. */
+function FraseAnimada({ texto, destaque }: { texto: string; destaque: string }) {
+  const palavras = texto.split(" ");
+  return (
+    <h3 className="frase-animada max-w-[18ch] font-display text-h1 md:text-display font-bold uppercase">
+      {palavras.map((palavra, i) => (
+        <span key={i}>
+          <span
+            className={`frase-palavra ${
+              palavra.replace(/[.,!]/g, "") === destaque ? "frase-destaque text-bola-400" : ""
+            }`}
+            style={{ "--i": i } as React.CSSProperties}
+          >
+            {palavra}
+          </span>
+          {i < palavras.length - 1 ? " " : null}
+        </span>
+      ))}
+    </h3>
   );
 }

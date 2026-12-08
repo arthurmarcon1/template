@@ -237,19 +237,24 @@ export const torneios = {
       },
     ],
   },
+  /* Video explicativo com som, no lugar do antigo bloco "Elite Cup:
+     sexta". Original do WhatsApp (576x1024, H.264), so com faststart. */
+  comoFunciona: {
+    titulo: "Como a F&M organiza o seu torneio",
+    texto: "Em pouco mais de um minuto, o João e o Eduardo mostram como a F&M cuida de cada etapa do torneio do seu clube.",
+    video: {
+      src: "/videos/como-funciona.mp4",
+      poster: "/videos/como-funciona.webp",
+      rotulo: "João e Eduardo, da F&M, explicam na quadra como funciona a organização de um torneio",
+    },
+  },
   /* Takes curtos e sem som dos videos longos. Originais fora do
      repositorio; recortes em public/videos/ (540x960, H.264). */
   eliteCup: [
     {
-      titulo: "Elite Cup: sexta",
-      takes: [
-        { id: "elite-sexta-1", rotulo: "Dupla se abraça na quadra depois do jogo" },
-        { id: "elite-sexta-2", rotulo: "Atleta se prepara para receber o saque" },
-        { id: "elite-sexta-3", rotulo: "Público acompanha os jogos da arquibancada" },
-      ],
-    },
-    {
-      titulo: "Elite Cup: sábado",
+      titulo: "Vamos facilitar a organização do seu torneio.",
+      /* Titulo animado palavra a palavra; esta palavra fica em destaque. */
+      destaque: "facilitar",
       takes: [
         { id: "elite-sabado-1", rotulo: "Atletas posam juntos na rede" },
         { id: "elite-sabado-2", rotulo: "Atleta em jogo na quadra azul" },
